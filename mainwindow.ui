@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>730</width>
+    <height>350</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <family>Better VCR</family>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Алгоритм Шеннона-Фано</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/*background-color: rgb(211, 255, 188);*/
+/*background-color: rgb(206, 255, 251);*/
+MainWindow
+{
+background-color: rgb(110, 132, 106);
+
+}
+QLabel
+{
+        color: rgb(79, 59, 0);
+}
+/*QButton
+{
+background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.4 rgb(251, 137, 137),
+                            stop: 0.6 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));
+}*/</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="font">
+    <font>
+     <family>Better VCR</family>
+    </font>
+   </property>
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="0" column="0">
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="font">
+       <font>
+        <family>Better VCR</family>
+        <pointsize>15</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTabWidget::pane
+{
+border: 1px;
+background-color: rgb(176, 203, 170);
+}
+QTabBar::tab
+{
+background-color:rgb(154, 177, 149);
+min-width: 35ex;
+min-height: 6ex;
+margin-left: 1px;
+left: -1px;
+color: rgb(255, 254, 238);
+}
+QTabBar::tab::selected
+{
+background-color: rgb(176, 203, 170);
+color: rgb(79, 59, 0);
+}
+QTabBar::tab::hover
+{
+background-color: rgb(206, 237, 199);
+}
+</string>
+      </property>
+      <property name="tabPosition">
+       <enum>QTabWidget::North</enum>
+      </property>
+      <property name="tabShape">
+       <enum>QTabWidget::Rounded</enum>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <property name="elideMode">
+       <enum>Qt::ElideNone</enum>
+      </property>
+      <property name="documentMode">
+       <bool>false</bool>
+      </property>
+      <property name="tabsClosable">
+       <bool>false</bool>
+      </property>
+      <property name="movable">
+       <bool>false</bool>
+      </property>
+      <property name="tabBarAutoHide">
+       <bool>false</bool>
+      </property>
+      <widget class="QWidget" name="tab_2">
+       <property name="font">
+        <font>
+         <family>Better VCR</family>
+        </font>
+       </property>
+       <attribute name="title">
+        <string>Кодирование</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_2">
+        <item row="0" column="0">
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout">
+            <item>
+             <widget class="QLabel" name="label_14">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>25</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+                <underline>false</underline>
+               </font>
+              </property>
+              <property name="text">
+               <string>Алгоритм Шеннона-Фано</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_13">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Укажите путь до файла, требующего кодировки.</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout">
+              <item>
+               <widget class="QLineEdit" name="EncodeFilePathLine">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(244, 232, 218);</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="ChooseFileForEncodeButton">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(192, 255, 0, 0.2),
+                            stop: 0.4 rgba(192, 255, 0, 1),
+                            stop: 0.6 rgba(192, 255, 0, 1),
+                            stop: 1   rgba(192, 255, 0, 0.2));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(39, 245, 235, 0.19),
+                            stop: 0.4 rgba(39, 245, 235, 1),
+                            stop: 0.6 rgba(39, 245, 235, 1),
+                            stop: 1   rgba(39, 245, 235, 0.19));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgba(38, 144, 218, 0.35),
+                            stop: 0.4 rgba(57, 211, 232, 0.65),
+                            stop: 0.6 rgba(57, 211, 232, 0.65),
+                            stop: 1   rgba(38, 144, 218, 0.35));*/
+color: rgb(255, 254, 238);
+background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));</string>
+                </property>
+                <property name="text">
+                 <string>Выбрать файл...</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QPushButton" name="EncodeButton">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));
+color: rgb(255, 254, 238);</string>
+              </property>
+              <property name="text">
+               <string>Закодировать</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="EncodeProgressBar">
+            <property name="font">
+             <font>
+              <family>Better VCR</family>
+              <pointsize>12</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">/*selection-background-color: rgb(251, 137, 137);*/
+/*selection-background-color: rgb(255, 255, 255);
+background-color: rgb(244, 232, 218);*/
+QProgressBar
+{
+    color: rgb(255, 254, 238);
+     background-color: #ffffff;
+ }
+
+
+ QProgressBar::chunk {
+     background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));
+
+ }
+</string>
+            </property>
+            <property name="value">
+             <number>24</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_2">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_10">
+              <item>
+               <widget class="QLabel" name="TimeStaticLabelEncode">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Время:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="EncodeTimeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>EncodeTimeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_2">
+              <item>
+               <widget class="QLabel" name="label">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Вес исходного файла:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="LenghtEncodeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>LenghtEncodeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_3">
+              <item>
+               <widget class="QLabel" name="label_2">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Вес закодированного файла:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="ComressedFileSizeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>ComressedFileSizeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_4">
+              <item>
+               <widget class="QLabel" name="label_4">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Степень сжатия:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="ToEncodePercentCompressLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>ToEncodePercentCompressLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab">
+       <attribute name="title">
+        <string>Декодирование</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_3">
+        <item row="0" column="0">
+         <layout class="QVBoxLayout" name="verticalLayout_6">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_5">
+            <item>
+             <widget class="QLabel" name="label_16">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>25</pointsize>
+                <weight>50</weight>
+                <bold>false</bold>
+                <underline>false</underline>
+                <kerning>true</kerning>
+               </font>
+              </property>
+              <property name="text">
+               <string>Алгоритм Шеннона-Фано</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="label_15">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="text">
+               <string>Укажите путь до файла, требующего декодировки.</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_8">
+              <item>
+               <widget class="QLineEdit" name="DecodeFilePathLine">
+                <property name="enabled">
+                 <bool>true</bool>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background-color: rgb(244, 232, 218);</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="ChooseFileForDecodeButton">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(192, 255, 0, 0.2),
+                            stop: 0.4 rgba(192, 255, 0, 1),
+                            stop: 0.6 rgba(192, 255, 0, 1),
+                            stop: 1   rgba(192, 255, 0, 0.2));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(39, 245, 235, 0.19),
+                            stop: 0.4 rgba(39, 245, 235, 1),
+                            stop: 0.6 rgba(39, 245, 235, 1),
+                            stop: 1   rgba(39, 245, 235, 0.19));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgba(38, 144, 218, 0.35),
+                            stop: 0.4 rgba(57, 211, 232, 0.65),
+                            stop: 0.6 rgba(57, 211, 232, 0.65),
+                            stop: 1   rgba(38, 144, 218, 0.35));*/
+color: rgb(255, 254, 238);
+background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));</string>
+                </property>
+                <property name="text">
+                 <string>Выбрать файл...</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QPushButton" name="DecodeButton">
+              <property name="font">
+               <font>
+                <family>Better VCR</family>
+                <pointsize>15</pointsize>
+               </font>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(192, 255, 0, 0.2),
+                            stop: 0.4 rgba(192, 255, 0, 1),
+                            stop: 0.6 rgba(192, 255, 0, 1),
+                            stop: 1   rgba(192, 255, 0, 0.2));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0   rgba(39, 245, 235, 0.19),
+                            stop: 0.4 rgba(39, 245, 235, 1),
+                            stop: 0.6 rgba(39, 245, 235, 1),
+                            stop: 1   rgba(39, 245, 235, 0.19));*/
+/*background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgba(38, 144, 218, 0.35),
+                            stop: 0.4 rgba(57, 211, 232, 0.65),
+                            stop: 0.6 rgba(57, 211, 232, 0.65),
+                            stop: 1   rgba(38, 144, 218, 0.35));*/
+color: rgb(255, 254, 238);
+background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));</string>
+              </property>
+              <property name="text">
+               <string>Раскодировать</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="DecodeProgressBar">
+            <property name="font">
+             <font>
+              <family>Better VCR</family>
+              <pointsize>12</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">QProgressBar
+{
+    color: rgb(255, 254, 238);
+     background-color: #ffffff;
+ }
+QProgressBar::chunk {
+     background-color: qlineargradient(spread:pad, x1: 0, y1: 0,
+                            x2: 0, y2: 1,
+                            stop: 0  rgb(255, 188, 94),
+                            stop: 0.25 rgb(251, 137, 137),
+                            stop: 0.75 rgb(251, 137, 137),
+                            stop: 1   rgb(255, 188, 94));
+
+ }
+</string>
+            </property>
+            <property name="value">
+             <number>24</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_4">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_9">
+              <item>
+               <widget class="QLabel" name="TimeStaticLabelDecode">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Время:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="DecodeTimeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>DecodeTimeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_5">
+              <item>
+               <widget class="QLabel" name="label_9">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Вес исходного файла:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="LenghtDecodeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>LenghtDecodeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_6">
+              <item>
+               <widget class="QLabel" name="label_10">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Вес раскодированного файла:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="UncomressedFileSizeLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>UncomressedFileSizeLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_7">
+              <item>
+               <widget class="QLabel" name="label_11">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>Степень сжатия:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="ToDecodePercentCompressLabel">
+                <property name="font">
+                 <font>
+                  <family>Better VCR</family>
+                  <pointsize>15</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>ToDecodePercentCompressLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>900</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Better VCR</family>
+     <pointsize>12</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(176, 203, 170);
+color: rgb(79, 59, 0);</string>
+   </property>
+   <property name="defaultUp">
+    <bool>false</bool>
+   </property>
+  </widget>
+  <action name="about">
+   <property name="text">
+    <string>О приложении</string>
+   </property>
+   <property name="font">
+    <font>
+     <family>Better VCR</family>
+    </font>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
